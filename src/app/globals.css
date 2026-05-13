@@ -1,26 +1,99 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8f8f6;
+  --foreground: #050505;
 }
-
+html{
+  scroll-behavior: smooth;
+}
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-pobox-sans), sans-serif;
+  --font-body: var(--font-helvetica-extended), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Base custom scrollbar & selection styles */
+::selection {
+  background-color: #dc2626; /* Stark editorial red */
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8f8f6;
+  border-left: 1px solid #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #dc2626;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Base Heading overrides to guarantee custom font rendering */
+h1, h2, h3, h4, h5, h6, .font-heading {
+  font-family: var(--font-pobox-sans), sans-serif;
+ 
+}
+
+p, span, a, button, input, textarea, select {
+  font-family: var(--font-helvetica-extended), sans-serif;
+}
+
+/* Premium Editorial Print classes replacing glassmorphism */
+.glass-panel {
+  background: #ffffff;
+  border: 2px solid #000000;
+  box-shadow: 6px 6px 0px #000000;
+  transition: all 0.3s ease;
+}
+
+.glass-card {
+  background: #ffffff;
+  border: 2px solid #000000;
+  box-shadow: 4px 4px 0px #000000;
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0px #dc2626; /* Stark red accent shadow on hover */
+  border-color: #000000;
+}
+
+/* Background Half-Tone Newspaper print patterns */
+.bg-halftone {
+  background-color: #f8f8f6;
+  background-image: radial-gradient(#0000004c 1px, transparent 1px);
+  background-size: 12px 12px;
+  background-attachment: fixed;
+}
+
+.halftone-dots-dense {
+  background-image: radial-gradient(#0000005c 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+/* Hide cursor on desktop where custom cursor replaces it */
+@media (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  a, button, input, textarea, select {
+    cursor: none;
+  }
 }
