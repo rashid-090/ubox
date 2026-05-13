@@ -60,7 +60,7 @@ export default function Footer() {
 
         {/* Bottom Bar: Copyright & Back to Top */}
         <div className="flex flex-col-reverse md:flex-row items-center justify-between gap-4 text-xs text-black font-bold tracking-wider uppercase">
-          <p>© {new Date().getFullYear()} Aster Studio Deck. All structural imprints reserved.</p>
+          <p>© {new Date().getFullYear()} Powered by Straylinesstudio</p>
 
           <div className="flex flex-wrap items-center gap-6">
             <a href="#" className="hover:text-red-600 hover:underline transition-colors interactive">Privacy Deck</a>
